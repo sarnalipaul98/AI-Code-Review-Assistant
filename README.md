@@ -181,7 +181,8 @@ The application is deployed using:
 - **Backend:** Render
 - **Database:** MongoDB Atlas
 
-**Backend URL:** https://ai-code-review-assistant-8qf2.onrender.com
+**Backend URL:** https://ai-code-review-assistant-8qf2.onrender.com/
+**Frontend URL:** https://ai-code-review-assistant-sarnali.vercel.app/
 **GitHub Repository:** https://github.com/sarnalipaul98/AI-Code-Review-Assistant
 
 ## 9. Future Enhancements
@@ -195,9 +196,5 @@ The application is deployed using:
 
 ## 10. Conclusion
 
-The AI Code Review Assistant demonstrates how full-stack web development and automated code analysis can simplify the software development process.
-The application provides a centralized platform for submitting source code, identifying programming issues, understanding errors, and receiving improvement suggestions.
-Through this project, practical experience was gained in React.js, Node.js, Express.js, MongoDB, REST API development, authentication, code analysis tools, and cloud deployment.
-Overall, the project provides a useful platform for improving programming practices and understanding the importance of code quality.
----
+The AI Code Review Assistant demonstrates how full-stack web development and automated code analysis can simplify the software development process. The application provides a centralized platform for submitting source code, identifying programming issues, understanding errors, and receiving improvement suggestions. Through this project, practical experience was gained in React.js, Node.js, Express.js, MongoDB, REST API development, authentication, code analysis tools, and cloud deployment. Overall, the project provides a useful platform for improving programming practices and understanding the importance of code quality.
 
