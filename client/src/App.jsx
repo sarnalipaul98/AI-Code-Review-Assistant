@@ -1,6 +1,8 @@
 
 import { useState } from "react";
 import Editor from "@monaco-editor/react";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 import {
   Code2,
   LayoutDashboard,
@@ -149,7 +151,7 @@ const fetchReviewHistory = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/reviews/history",
+      "${API_BASE_URL}/api/reviews/history",
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -293,7 +295,7 @@ const fetchReviewHistory = async () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -494,7 +496,7 @@ const fetchReviewHistory = async () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_BASE_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {
@@ -714,7 +716,7 @@ const fetchReviewHistory = async () => {
               const token = localStorage.getItem("token");
 
               const response = await fetch(
-                `http://localhost:5000/api/reviews/${review._id}`,
+                `${API_BASE_URL}/api/reviews/${review._id}`,
                 {
                   method: "DELETE",
                   headers: {
@@ -802,7 +804,7 @@ const fetchReviewHistory = async () => {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/auth/profile", {
+      const response = await fetch(`${API_BASE_URL}/api/auth/profile`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -879,7 +881,7 @@ const fetchReviewHistory = async () => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        `${API_BASE_URL}/api/auth/change-password`,
         {
           method: "PUT",
           headers: {
@@ -1178,7 +1180,7 @@ if (!["JavaScript", "Python", "C", "C++"].includes(language)) {
     try {
       // Step 1: Submit code
       const response = await fetch(
-        "http://localhost:5000/api/reviews/submit",
+        `${API_BASE_URL}/api/reviews/submit`,
         {
           method: "POST",
           headers: {
@@ -1198,7 +1200,7 @@ if (!["JavaScript", "Python", "C", "C++"].includes(language)) {
 
       // Step 2: Run static analysis
       const analysisResponse = await fetch(
-        "http://localhost:5000/api/reviews/analyze",
+        `${API_BASE_URL}/api/reviews/analyze`,
         {
           method: "POST",
           headers: {
@@ -1220,7 +1222,7 @@ if (!["JavaScript", "Python", "C", "C++"].includes(language)) {
 
       // Step 3: Generate code review
 const aiResponse = await fetch(
-  "http://localhost:5000/api/reviews/ai-review",
+  `${API_BASE_URL}/api/reviews/ai-review`,
   {
     method: "POST",
     headers: {
