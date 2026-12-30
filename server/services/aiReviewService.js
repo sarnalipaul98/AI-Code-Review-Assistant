@@ -1,5 +1,5 @@
 
-async function generateAIReview(code, language) {
+async function generateAIReview(code, language, analysisResults = []) {
     if (!code || !code.trim()) {
         throw new Error("Code cannot be empty.");
     }
@@ -51,8 +51,18 @@ async function generateAIReview(code, language) {
             });
         }
     });
-
+// Add static analyzer findings to the AI review
+analysisResults.forEach(result => {
+    issues.push({
+        title: result.rule || result.tool || "Static analysis issue",
+        severity: result.severity || "Warning",
+        line: result.line || 0,
+        explanation: result.message || "Static analyzer detected a code issue.",
+        suggestion: "Review and correct this issue."
+    });
+});
     const errorCount = issues.filter(
+        
         issue => issue.severity === "Error"
     ).length;
 

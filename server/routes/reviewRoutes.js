@@ -102,10 +102,23 @@ router.post("/ai-review", protect, async (req, res) => {
             });
         }
 
-        const aiResult = await generateAIReview(
-            review.code,
-            review.language
-        );
+        const analysisResults = await analyzeCode(
+    review.code,
+    review.language
+);
+console.log(
+    "STATIC ANALYZER RESULTS:",
+    JSON.stringify(analysisResults, null, 2)
+);
+
+const aiResult = await generateAIReview(
+    review.code,
+    review.language,
+    analysisResults
+);
+
+review.analysisResults = analysisResults;
+review.issuesFound = analysisResults.length;
 
         review.aiReview = aiResult;
         await review.save();
