@@ -151,13 +151,13 @@ const fetchReviewHistory = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "`${API_BASE_URL}/api/reviews/history`",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      }
-    );
+  `${API_BASE_URL}/api/reviews/history`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+);
 
     const data = await response.json();
 
